@@ -28,8 +28,6 @@ struct LanguageConfig {
     locals: &'static [&'static str],
     // Upstream injection queries: markdown code fences, HTML <script>, etc.
     injections: &'static [&'static str],
-    // Other names an injection may use, e.g. a ```py code fence.
-    aliases: &'static [&'static str],
 }
 
 static LANGUAGES: &[LanguageConfig] = &[
@@ -52,7 +50,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/python.scm"),
         locals: &[include_str!("../queries/python-locals.scm")],
         injections: &[],
-        aliases: &["py", "python3"],
     },
     LanguageConfig {
         name: "javascript",
@@ -78,7 +75,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/javascript.scm"),
         locals: &[tree_sitter_javascript::LOCALS_QUERY],
         injections: &[tree_sitter_javascript::INJECTIONS_QUERY],
-        aliases: &["js", "jsx", "node", "mjs", "cjs"],
     },
     LanguageConfig {
         name: "json",
@@ -96,7 +92,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/json.scm"),
         locals: &[],
         injections: &[],
-        aliases: &["jsonc"],
     },
     LanguageConfig {
         name: "typescript",
@@ -113,7 +108,6 @@ static LANGUAGES: &[LanguageConfig] = &[
             tree_sitter_typescript::LOCALS_QUERY,
         ],
         injections: &[tree_sitter_javascript::INJECTIONS_QUERY],
-        aliases: &["ts"],
     },
     LanguageConfig {
         name: "tsx",
@@ -131,7 +125,6 @@ static LANGUAGES: &[LanguageConfig] = &[
             tree_sitter_typescript::LOCALS_QUERY,
         ],
         injections: &[tree_sitter_javascript::INJECTIONS_QUERY],
-        aliases: &[],
     },
     LanguageConfig {
         name: "go",
@@ -156,7 +149,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/go.scm"),
         locals: &[include_str!("../queries/go-locals.scm")],
         injections: &[],
-        aliases: &["golang"],
     },
     LanguageConfig {
         name: "c",
@@ -167,7 +159,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/c.scm"),
         locals: &[include_str!("../queries/c-locals.scm")],
         injections: &[],
-        aliases: &["h"],
     },
     LanguageConfig {
         name: "cpp",
@@ -196,7 +187,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/c.scm"),
         locals: &[include_str!("../queries/c-locals.scm")],
         injections: &[],
-        aliases: &["c++", "cxx", "cc", "hpp"],
     },
     LanguageConfig {
         name: "java",
@@ -228,7 +218,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/java.scm"),
         locals: &[include_str!("../queries/java-locals.scm")],
         injections: &[],
-        aliases: &[],
     },
     LanguageConfig {
         name: "ruby",
@@ -256,7 +245,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/ruby.scm"),
         locals: &[tree_sitter_ruby::LOCALS_QUERY],
         injections: &[],
-        aliases: &["rb"],
     },
     LanguageConfig {
         name: "shell",
@@ -276,7 +264,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: "",
         locals: &[],
         injections: &[],
-        aliases: &["sh", "bash", "zsh", "ksh"],
     },
     LanguageConfig {
         name: "yaml",
@@ -299,7 +286,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: "",
         locals: &[],
         injections: &[],
-        aliases: &["yml"],
     },
     LanguageConfig {
         name: "toml",
@@ -322,7 +308,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/toml.scm"),
         locals: &[],
         injections: &[],
-        aliases: &[],
     },
     LanguageConfig {
         name: "html",
@@ -342,7 +327,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/html.scm"),
         locals: &[],
         injections: &[tree_sitter_html::INJECTIONS_QUERY],
-        aliases: &["htm"],
     },
     LanguageConfig {
         name: "css",
@@ -366,7 +350,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: "",
         locals: &[],
         injections: &[],
-        aliases: &[],
     },
     LanguageConfig {
         name: "markdown",
@@ -383,7 +366,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: "",
         locals: &[],
         injections: &[tree_sitter_md::INJECTION_QUERY_BLOCK],
-        aliases: &["md"],
     },
     LanguageConfig {
         name: "markdown_inline",
@@ -394,7 +376,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: "",
         locals: &[],
         injections: &[tree_sitter_md::INJECTION_QUERY_INLINE],
-        aliases: &[],
     },
     LanguageConfig {
         name: "rust",
@@ -422,7 +403,6 @@ static LANGUAGES: &[LanguageConfig] = &[
         overrides: include_str!("../queries/rust.scm"),
         locals: &[include_str!("../queries/rust-locals.scm")],
         injections: &[tree_sitter_rust::INJECTIONS_QUERY],
-        aliases: &["rs"],
     },
 ];
 
@@ -460,12 +440,9 @@ fn config_for(language: &str) -> Option<&'static LanguageConfig> {
     LANGUAGES.iter().find(|config| config.name == language)
 }
 
-fn config_for_injection(language: &str) -> Option<&'static LanguageConfig> {
-    let language = language.to_ascii_lowercase();
-
-    LANGUAGES
-        .iter()
-        .find(|config| config.name == language || config.aliases.contains(&language.as_str()))
+// Injections name languages the way people write them, e.g. a ```Py code fence.
+fn config_for_injection(name: &str) -> Option<&'static LanguageConfig> {
+    config_for(name).or_else(|| config_for(crate::language::by_any_name(name)?.name))
 }
 
 pub struct TreeSitterAnalyzer {
@@ -1116,6 +1093,23 @@ mod tests {
     }
 
     #[test]
+    fn every_language_has_a_grammar() {
+        for language in crate::language::LANGUAGES {
+            assert!(config_for(language.name).is_some(), "{}", language.name);
+        }
+
+        for config in LANGUAGES {
+            let internal = config.name == "markdown_inline";
+
+            assert!(
+                internal || crate::language::by_name(config.name).is_some(),
+                "{} has no entry in language.rs",
+                config.name
+            );
+        }
+    }
+
+    #[test]
     fn queries_compile() {
         for config in LANGUAGES {
             if let Err(error) = CompiledQueries::new(config) {
@@ -1199,5 +1193,85 @@ mod tests {
         let kinds = kinds_of("python", "def f(a): return a + other", "other");
 
         assert!(kinds.iter().all(|kind| *kind == Variable), "{kinds:?}");
+    }
+
+    // Where an upstream query has both a catch-all `(kind) @capture` and a more
+    // specific pattern capturing the same kind, their order shows which
+    // precedence the authors assumed.
+    fn precedence_votes(config: &LanguageConfig) -> (usize, usize) {
+        let language = Language::from(config.grammar);
+        let source = config.highlights.join("\n");
+        let query = Query::new(&language, &source).unwrap();
+
+        let patterns: Vec<std::string::String> = (0..query.pattern_count())
+            .map(|index| {
+                let start = query.start_byte_for_pattern(index);
+                let end = query.end_byte_for_pattern(index);
+
+                source[start..end]
+                    .lines()
+                    .filter(|line| !line.trim_start().starts_with(';'))
+                    .collect::<Vec<_>>()
+                    .join(" ")
+                    .trim()
+                    .to_string()
+            })
+            .collect();
+
+        let catch_all = |text: &str| {
+            let rest = text.strip_prefix('(')?;
+            let (kind, capture) = rest.split_once(") @")?;
+
+            let simple = kind.chars().all(|c| c.is_alphanumeric() || c == '_')
+                && !capture.contains([' ', '(', ')']);
+
+            simple.then_some(kind.to_string())
+        };
+
+        let (mut first_wins, mut last_wins) = (0, 0);
+
+        for (general_index, general) in patterns.iter().enumerate() {
+            let Some(kind) = catch_all(general) else {
+                continue;
+            };
+
+            let needle = format!("({kind}) @");
+
+            for (specific_index, specific) in patterns.iter().enumerate() {
+                if catch_all(specific).is_some() || !specific.contains(&needle) {
+                    continue;
+                }
+
+                if general_index < specific_index {
+                    last_wins += 1;
+                } else {
+                    first_wins += 1;
+                }
+            }
+        }
+
+        (first_wins, last_wins)
+    }
+
+    #[test]
+    fn first_match_wins_agrees_with_query_order() {
+        for config in LANGUAGES {
+            let (first_wins, last_wins) = precedence_votes(config);
+
+            // Mixed evidence (e.g. rust, css) can't settle it either way.
+            if first_wins >= 2 * last_wins.max(1) {
+                assert!(
+                    config.first_match_wins,
+                    "{}: query is ordered first-match-wins",
+                    config.name
+                );
+            } else if last_wins >= 2 * first_wins.max(1) {
+                assert!(
+                    !config.first_match_wins,
+                    "{}: query is ordered last-match-wins",
+                    config.name
+                );
+            }
+        }
     }
 }

@@ -1,5 +1,6 @@
 use crate::analyzer::{Analyzer, AnalyzerResult, SemanticKind, SemanticModel, SemanticSpan};
 use crate::config::{self, ServerConfig};
+use crate::language;
 
 use serde_json::{Value, json};
 use std::io::{BufRead, BufReader, Read, Write};
@@ -126,6 +127,7 @@ impl Lsp {
 
 pub fn semantic_tokens(
     server: &ServerConfig,
+    language_id: &str,
     path: &Path,
     source: &str,
 ) -> Result<SemanticInfo, Box<dyn std::error::Error>> {
@@ -237,7 +239,7 @@ pub fn semantic_tokens(
         json!({
             "textDocument": {
                 "uri": uri,
-                "languageId": language_id(path),
+                "languageId": language_id,
                 "version": 1,
                 "text": source
             }
@@ -302,15 +304,6 @@ pub fn semantic_tokens(
     Ok(SemanticInfo { tokens, legend })
 }
 
-fn language_id(path: &Path) -> &'static str {
-    match path.extension().and_then(|x| x.to_str()) {
-        Some("rs") => "rust",
-        Some("py") => "python",
-        Some("sh") | Some("bash") => "shell",
-        _ => "plaintext",
-    }
-}
-
 pub struct LspAnalyzer {
     language: String,
     server: ServerConfig,
@@ -339,7 +332,7 @@ impl Analyzer for LspAnalyzer {
     }
 
     fn supports(&self, language: &str) -> bool {
-        matches!(language, "rust" | "python" | "shell")
+        config::server_for(language).is_some()
     }
 
     fn analyze(
@@ -362,7 +355,9 @@ impl Analyzer for LspAnalyzer {
             return Ok(AnalyzerResult::Unsupported);
         }
 
-        match semantic_tokens(&self.server, path, source) {
+        let language_id = language::by_name(&self.language).map_or("plaintext", |x| x.lsp_id);
+
+        match semantic_tokens(&self.server, language_id, path, source) {
             Ok(info) => {
                 if cached.is_none() {
                     self.remember(&info.legend, true);
