@@ -1,0 +1,23 @@
+«Punctuation:---»
+«Property:title»«Punctuation::» «String:jz»
+«Property:tags»«Punctuation::» «Punctuation:[»«String:a»«Punctuation:,» «String:b»«Punctuation:]»
+«Punctuation:---»
+«Punctuation:#»«Keyword: Title with »«Punctuation:`»«String:code»«Punctuation:`»
+
+Some «Punctuation:*»«Emphasis:emph»«Punctuation:*,» «Punctuation:**»«Strong:strong»«Punctuation:**,» «Punctuation:`»«String:inline code»«Punctuation:`,» a «Punctuation:[»«Property:link»«Punctuation:](»«String:https://x.y» «String:"t"»«Punctuation:)» and «String:<https://auto.link>»«Punctuation:.»
+
+«Punctuation:> »«Comment:quoted »«Punctuation:*»«Emphasis:emph»«Punctuation:*»«Comment: line»
+«Punctuation:> »«Comment:and »«Punctuation:`»«String:code»«Punctuation:`»«Comment: continued»
+
+«Punctuation:- »item with «Punctuation:**»«Strong:bold»«Punctuation:**»
+
+«Punctuation:```»«String:python»
+«Keyword:def» «Function:f»«Punctuation:(»«Parameter:a»«Punctuation:):»
+    «Keyword:return» «Parameter:a» «Operator:+» «Number:1»  «Comment:# c»
+«Punctuation:```»
+
+«Punctuation:```»«String:unknownlang»
+plain stuff
+«Punctuation:```»
+
+«Punctuation:<»«Keyword:div» «Attribute:class»«Operator:=»«Punctuation:"»«String:x»«Punctuation:">»html block«Punctuation:</»«Keyword:div»«Punctuation:>»

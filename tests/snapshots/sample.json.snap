@@ -1,0 +1,5 @@
+«Punctuation:{»
+  «Property:"name"»«Punctuation::» «String:"jz"»«Punctuation:,»
+  «Property:"n"»«Punctuation::» «Punctuation:[»«Number:1»«Punctuation:,» «Number:2.5e3»«Punctuation:,» «Boolean:true»«Punctuation:,» «Builtin:null»«Punctuation:],»
+  «Property:"nested"»«Punctuation::» «Punctuation:{»«Property:"k»«Character:\n»«Property:"»«Punctuation::» «String:"v"»«Punctuation:}»
+«Punctuation:}»

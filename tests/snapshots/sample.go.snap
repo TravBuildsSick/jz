@@ -1,0 +1,5 @@
+«Keyword:package» main
+«Keyword:import» «String:"fmt"»
+«Comment:// Hello says hi»
+«Keyword:func» «Punctuation:(»«Parameter:s» «Operator:*»«Type:Srv»«Punctuation:)» «Method:Hello»«Punctuation:(»«Parameter:name» «Type:string»«Punctuation:,» «Parameter:n» «Type:int»«Punctuation:)» «Type:error» «Punctuation:{» «Variable:fmt»«Punctuation:.»«Method:Println»«Punctuation:(»«Parameter:name»«Punctuation:,» «Number:3.5»«Punctuation:,» «String:'c'»«Punctuation:,» «Builtin:nil»«Punctuation:,» «Boolean:true»«Punctuation:);» «Keyword:return» «Parameter:s»«Punctuation:.»«Property:err» «Punctuation:}»
+«Keyword:func» «Function:h»«Punctuation:(»«Parameter:a» «Type:int»«Punctuation:,» «Parameter:xs» «Operator:...»«Type:int»«Punctuation:)» «Type:int» «Punctuation:{» «Variable:n» «Operator::=» «Parameter:a»«Punctuation:;» «Keyword:for» «Variable:_»«Punctuation:,» «Variable:v» «Operator::=» «Keyword:range» «Parameter:xs» «Punctuation:{» «Variable:n» «Operator:+=» «Variable:v» «Punctuation:};» «Keyword:return» «Variable:n» «Operator:+» «Parameter:a» «Operator:+» «Variable:global» «Punctuation:}»

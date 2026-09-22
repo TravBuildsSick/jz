@@ -1008,6 +1008,8 @@ fn capture_kind(name: &str) -> Option<SemanticKind> {
             "tag" => Some(Keyword),
             "charset" | "import" | "keyframes" | "media" | "supports" => Some(Keyword),
             "text.title" => Some(Keyword),
+            "text.emphasis" | "markup.italic" => Some(Emphasis),
+            "text.strong" | "markup.strong" => Some(Strong),
             "text.literal" | "text.uri" => Some(String),
             "text.reference" => Some(Property),
             "none" => Some(Unknown),

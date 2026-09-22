@@ -11,6 +11,8 @@ mod config;
 mod language;
 mod lsp;
 mod render;
+#[cfg(test)]
+mod snapshots;
 mod treesitter;
 
 use crate::analyzer::{AnalyzerManager, SemanticModel};

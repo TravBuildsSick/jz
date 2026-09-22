@@ -22,6 +22,8 @@ const ATTRIBUTE: &str = "\x1b[38;5;139m";
 const PUNCTUATION: &str = "\x1b[38;5;102m";
 const LIFETIME: &str = "\x1b[38;5;215m";
 const INVALID: &str = "\x1b[38;5;196m";
+const EMPHASIS: &str = "\x1b[3m";
+const STRONG: &str = "\x1b[1m";
 
 pub fn render(out: &mut impl Write, source: &str, model: &SemanticModel) -> io::Result<()> {
     let mut span_index = 0;
@@ -133,6 +135,10 @@ fn color_for(kind: SemanticKind) -> &'static str {
         SemanticKind::Lifetime => LIFETIME,
 
         SemanticKind::Invalid => INVALID,
+
+        SemanticKind::Emphasis => EMPHASIS,
+
+        SemanticKind::Strong => STRONG,
 
         SemanticKind::Unknown => RESET,
     }

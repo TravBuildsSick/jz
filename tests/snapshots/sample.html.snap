@@ -1,0 +1,4 @@
+«Keyword:<!DOCTYPE html»«Punctuation:>»
+«Punctuation:<»«Keyword:html» «Attribute:lang»«Operator:=»«Punctuation:"»«String:en»«Punctuation:"><»«Keyword:body» «Attribute:class»«Operator:=»«String:x»«Punctuation:>»«Character:&amp;» «Comment:<!-- c -->» «Punctuation:<»«Keyword:p»«Punctuation:>»hi«Punctuation:</»«Keyword:p»«Punctuation:></»«Keyword:body»«Punctuation:></»«Keyword:html»«Punctuation:>»
+«Punctuation:<»«Keyword:script»«Punctuation:>»«Keyword:const» «Variable:x» «Operator:=» «Number:1»«Punctuation:;» «Keyword:function» «Function:f»«Punctuation:(»«Parameter:a»«Punctuation:)» «Punctuation:{» «Keyword:return» «Parameter:a»«Punctuation:;» «Punctuation:}</»«Keyword:script»«Punctuation:>»
+«Punctuation:<»«Keyword:style»«Punctuation:>.»«Property:a» «Punctuation:{» «Property:color»«Punctuation::» red«Punctuation:;» «Punctuation:}</»«Keyword:style»«Punctuation:>»

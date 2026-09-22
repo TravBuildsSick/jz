@@ -1,0 +1,3 @@
+«Comment:#!/bin/bash»
+«Comment:# c»
+«Keyword:for» «Property:f» «Keyword:in» «String:"»«Operator:$»«String:@"»«Punctuation:;» «Keyword:do» «Function:echo» «String:"»${«Property:f»%.txt}«String:"» «String:'raw'» «Operator:$((»«Number:1» «Operator:+» «Number:2»«Punctuation:))» «Operator:|» «Function:grep» «Variable:-v» x «Operator:>» /dev/null«Punctuation:;» «Keyword:done»

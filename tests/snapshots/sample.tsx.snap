@@ -1,0 +1,2 @@
+«Keyword:type» «Type:Props» «Operator:=» «Punctuation:{» «Property:title»«Punctuation::» «Builtin:string» «Punctuation:};»
+«Keyword:export» «Keyword:function» «Type:Card»«Punctuation:({» title «Punctuation:}:» «Type:Props»«Punctuation:)» «Punctuation:{» «Keyword:return» «Punctuation:<»«Keyword:div» «Attribute:className»«Operator:=»«String:"card"»«Punctuation:>{»«Variable:title»«Punctuation:}</»«Keyword:div»«Punctuation:>;» «Punctuation:}»

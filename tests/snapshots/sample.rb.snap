@@ -1,0 +1,13 @@
+«Method:require» «String:"json"»
+«Comment:# comment»
+«Keyword:class» «Type:Foo» «Operator:<» «Type:Bar»
+  «Type:ATTRS» «Operator:=» «Punctuation:%i[»«String:a» «String:b»«Punctuation:].»«Method:freeze»
+  «Keyword:def» «Method:hi»«Punctuation:(»«Parameter:name»«Punctuation:,» «Parameter:opts» «Operator:=» «Punctuation:{})»
+    «Method:puts» «String:"hi »«Punctuation:#{»«Parameter:name»«Punctuation:}»«String:"»«Punctuation:,» «String::sym»«Punctuation:,» «Property:@ivar»«Punctuation:,» «Builtin:nil»«Punctuation:,» «String:/re/»«Punctuation:,» «Number:42»
+    «Method:items»«Punctuation:.»«Method:each» «Punctuation:{» «Operator:|»«Parameter:x»«Operator:|» «Parameter:x»«Punctuation:.»«Method:to_s» «Punctuation:}»
+  «Keyword:end»
+«Keyword:end»
+«Keyword:def» «Method:hi»«Punctuation:(»«Parameter:name»«Punctuation:,» «Parameter:count» «Operator:=» «Number:1»«Punctuation:)»
+  «Variable:total» «Operator:=» «Parameter:count» «Operator:*» «Number:2»
+  «Method:puts» «Parameter:name»«Punctuation:,» «Variable:total»«Punctuation:,» «Method:helper»
+«Keyword:end»

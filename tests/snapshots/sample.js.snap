@@ -1,0 +1,10 @@
+«Comment:// hi»
+«Keyword:import» «Variable:fs» «Keyword:from» «String:"fs"»«Punctuation:;»
+«Keyword:class» «Type:Foo» «Keyword:extends» «Type:Bar» «Punctuation:{»
+  «Method:method»«Punctuation:(»«Parameter:a»«Punctuation:,» «Parameter:b» «Operator:=» «Number:2»«Punctuation:)» «Punctuation:{» «Keyword:return» «Builtin:this»«Punctuation:.»«Property:x»«Punctuation:?.»«Method:y»«Punctuation:(»«Parameter:a»«Punctuation:,» «String:`t »«Punctuation:${»«Parameter:b» «Operator:+» «Number:1»«Punctuation:}»«String:`»«Punctuation:)» «Operator:??» «Builtin:null»«Punctuation:;» «Punctuation:}»
+«Punctuation:}»
+«Keyword:const» «Function:f» «Operator:=» «Punctuation:(»«Parameter:x»«Punctuation:)» «Operator:=>» «String:/ab+c/g»«Punctuation:.»«Method:test»«Punctuation:(»«Parameter:x»«Punctuation:)» «Operator:||» «Builtin:undefined»«Punctuation:;»
+«Builtin:console»«Punctuation:.»«Method:log»«Punctuation:(»«Keyword:new» «Type:Foo»«Punctuation:(),» «Boolean:true»«Punctuation:,» «Number:0x1f»«Punctuation:);»
+«Keyword:function» «Function:g»«Punctuation:(»«Parameter:a»«Punctuation:,» «Parameter:cb»«Punctuation:)» «Punctuation:{» «Keyword:const» «Variable:n» «Operator:=» «Parameter:a» «Operator:+» «Number:1»«Punctuation:;» «Builtin:console»«Punctuation:.»«Method:log»«Punctuation:(»«Variable:n»«Punctuation:,» «Function:cb»«Punctuation:(»«Parameter:a»«Punctuation:),» «Parameter:a»«Punctuation:.»«Property:length»«Punctuation:,» «Variable:outer»«Punctuation:);» «Punctuation:}»
+«Keyword:const» «Variable:q» «Operator:=» «Function:html»«String:`»«Punctuation:<»«Keyword:p»«String: »«Attribute:class»«Operator:=»«Punctuation:"»«String:x»«Punctuation:">${»«Variable:name»«Punctuation:}</»«Keyword:p»«Punctuation:>»«String:`»«Punctuation:;»
+«Keyword:const» «Variable:s» «Operator:=» «Function:css»«String:`»«Punctuation:.»«Property:a»«String: »«Punctuation:{»«String: »«Property:color»«Punctuation::»«String: red»«Punctuation:;»«String: »«Punctuation:}»«String:`»«Punctuation:;»

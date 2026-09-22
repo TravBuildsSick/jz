@@ -1,0 +1,11 @@
+«Comment:# comment»
+«Attribute:@dataclass»
+«Keyword:class» «Type:Foo»«Punctuation:(»«Type:Base»«Punctuation:):»
+    «Keyword:def» «Function:bar»«Punctuation:(»«Parameter:self»«Punctuation:,» «Parameter:x»«Punctuation::» «Type:int»«Punctuation:,» «Parameter:y»«Operator:=»«Number:3»«Punctuation:,» «Operator:*»«Punctuation:,» «Parameter:name»«Punctuation::» «Type:str» «Operator:=» «String:"é"»«Punctuation:)» «Operator:->» «Type:list»«Punctuation:[»«Type:int»«Punctuation:]:»
+        «String:"""doc"""»
+        «Keyword:if» «Parameter:x» «Operator:is not» «Builtin:None» «Operator:and» «Boolean:True»«Punctuation::»
+            «Keyword:return» «Punctuation:[»«Builtin:len»«Punctuation:(»«Parameter:x»«Punctuation:),» «Parameter:self»«Punctuation:.»«Method:baz»«Punctuation:(»«Parameter:y»«Punctuation:),» «String:f"»«Punctuation:{»«Parameter:name»!r«Punctuation:}»«String: »«Punctuation:{»«Parameter:x» «Operator:+» «Number:1»«Punctuation:}»«Character:\n»«String:"»«Punctuation:]»
+        «Variable:obj»«Punctuation:.»«Property:attr» «Operator:=» «Keyword:lambda» «Parameter:a»«Punctuation::» «Parameter:a» «Operator:*» «Number:2.5»
+«Keyword:def» «Function:f»«Punctuation:(»«Parameter:a»«Punctuation:,» «Parameter:b»«Operator:=»«Number:1»«Punctuation:,» «Operator:*»«Parameter:rest»«Punctuation:):»
+    «Variable:total» «Operator:=» «Parameter:a» «Operator:+» «Parameter:b»
+    «Keyword:return» «Punctuation:[»«Variable:total» «Operator:*» «Variable:x» «Keyword:for» «Variable:x» «Operator:in» «Parameter:rest»«Punctuation:]» «Operator:+» «Variable:other» «Operator:+» «Parameter:a»«Punctuation:.»«Property:real»

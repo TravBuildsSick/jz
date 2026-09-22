@@ -1,0 +1,5 @@
+«Keyword:#include» «String:<stdio.h>»
+«Keyword:#define» «Variable:MAX» 10
+«Keyword:struct» «Type:pt» «Punctuation:{» «Type:int» «Property:x»«Punctuation:;» «Punctuation:};»
+«Keyword:static» «Type:int» «Function:add»«Punctuation:(»«Type:int» «Parameter:a»«Punctuation:,» «Type:char» «Operator:*»«Parameter:b»«Punctuation:)» «Punctuation:{» «Keyword:return» «Parameter:a» «Operator:+» «Parameter:b»«Punctuation:[»«Number:0»«Punctuation:]» «Operator:+» «Variable:MAX»«Punctuation:;» «Comment:/* c */» «Punctuation:}»
+«Type:int» «Function:k»«Punctuation:(»«Type:int» «Parameter:a»«Punctuation:,» «Type:char» «Operator:*»«Parameter:s»«Punctuation:)» «Punctuation:{» «Type:int» «Variable:n» «Operator:=» «Parameter:a»«Punctuation:;» «Keyword:return» «Variable:n» «Operator:+» «Parameter:s»«Punctuation:[»«Number:0»«Punctuation:]» «Operator:+» «Parameter:a» «Operator:+» «Variable:G»«Punctuation:;» «Punctuation:}»

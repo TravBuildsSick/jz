@@ -1,0 +1,2 @@
+«Comment:/* c */»
+«Keyword:@media» screen «Punctuation:{» «Punctuation:.»«Property:a» «Operator:>» «Punctuation:#»«Property:b»«Punctuation::»«Attribute:hover» «Punctuation:{» «Property:color»«Punctuation::» «Punctuation:#»«String:fff»«Punctuation:;» «Property:margin»«Punctuation::» «Number:10»«Type:px» «Keyword:!important»«Punctuation:;» «Property:width»«Punctuation::» «Function:calc»«Punctuation:(»«Number:1»«Type:px» «Operator:+» «Number:2»«Type:em»«Punctuation:);» «Punctuation:}» «Punctuation:}»

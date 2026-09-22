@@ -21,6 +21,8 @@ pub enum SemanticKind {
     Punctuation,
     Lifetime,
     Invalid,
+    Emphasis,
+    Strong,
     Unknown,
 }
 

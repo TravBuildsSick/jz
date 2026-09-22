@@ -1,0 +1,5 @@
+{
+  "name": "jz",
+  "n": [1, 2.5e3, true, null],
+  "nested": {"k\n": "v"}
+}

@@ -1,0 +1,8 @@
+«Property:key»«Punctuation::» «String:value»
+«Property:list»«Punctuation::»
+  «Punctuation:-» «Number:1»
+  «Punctuation:-» «String:"two"»
+  «Punctuation:-» «Boolean:true»
+  «Punctuation:-» «Builtin:~»
+«Property:anchor»«Punctuation::» «Punctuation:&»«Lifetime:a» «Punctuation:{»«Property:x»«Punctuation::» «Number:1.5»«Punctuation:}»
+«Comment:# c»
