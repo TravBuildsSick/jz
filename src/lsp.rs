@@ -34,7 +34,11 @@ impl Lsp {
             .args(&server.args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
-            .stderr(Stdio::inherit())
+            .stderr(if crate::debug_enabled() {
+                Stdio::inherit()
+            } else {
+                Stdio::null()
+            })
             .spawn()?;
 
         let stdin = child.stdin.take().unwrap();
@@ -218,12 +222,12 @@ pub fn semantic_tokens(
         .map(str::to_owned)
         .collect();
 
-    eprintln!("jz: connected to {}", server.command);
+    debug!("jz: connected to {}", server.command);
 
-    eprintln!("jz: server provides {} semantic token types", legend.len());
+    debug!("jz: server provides {} semantic token types", legend.len());
 
     for (index, name) in legend.iter().enumerate() {
-        eprintln!("jz:   {index} → {name}");
+        debug!("jz:   {index} → {name}");
     }
 
     lsp.notify("initialized", json!({}))?;
@@ -324,7 +328,7 @@ impl LspAnalyzer {
         if let Err(error) =
             config::save_cache(&self.language, &self.server, legend, semantic_tokens)
         {
-            eprintln!("jz: could not write LSP cache: {error}");
+            debug!("jz: could not write LSP cache: {error}");
         }
     }
 }
@@ -349,7 +353,7 @@ impl Analyzer for LspAnalyzer {
             .as_ref()
             .is_some_and(|cached| !cached.semantic_tokens)
         {
-            eprintln!(
+            debug!(
                 "jz: {} cached as not providing semantic tokens (delete {} to recheck)",
                 self.server.command,
                 config::cache_file(&self.language).display()

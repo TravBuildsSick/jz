@@ -1,5 +1,7 @@
 use crate::analyzer::{SemanticKind, SemanticModel};
 
+use std::io::{self, Write};
+
 const RESET: &str = "\x1b[0m";
 
 const COMMENT: &str = "\x1b[38;5;244m";
@@ -21,7 +23,7 @@ const PUNCTUATION: &str = "\x1b[38;5;102m";
 const LIFETIME: &str = "\x1b[38;5;215m";
 const INVALID: &str = "\x1b[38;5;196m";
 
-pub fn render(source: &str, model: &SemanticModel) {
+pub fn render(out: &mut impl Write, source: &str, model: &SemanticModel) -> io::Result<()> {
     let mut span_index = 0;
 
     for (line_number, line_with_newline) in source.split_inclusive('\n').enumerate() {
@@ -48,25 +50,27 @@ pub fn render(source: &str, model: &SemanticModel) {
             }
 
             if start_byte > cursor_byte {
-                print!("{}", &line[cursor_byte..start_byte]);
+                out.write_all(&line.as_bytes()[cursor_byte..start_byte])?;
             }
 
             let color = color_for(span.kind);
 
-            print!("{}{}{}", color, &line[start_byte..end_byte], RESET);
+            write!(out, "{}{}{}", color, &line[start_byte..end_byte], RESET)?;
 
             cursor_byte = end_byte;
             span_index += 1;
         }
 
         if cursor_byte < line.len() {
-            print!("{}", &line[cursor_byte..]);
+            out.write_all(&line.as_bytes()[cursor_byte..])?;
         }
 
         if line_with_newline.ends_with('\n') {
-            print!("\n");
+            out.write_all(b"\n")?;
         }
     }
+
+    Ok(())
 }
 
 // Resumes from `position` (byte, UTF-16 units) so a line's spans are converted
@@ -133,7 +137,6 @@ fn color_for(kind: SemanticKind) -> &'static str {
         SemanticKind::Unknown => RESET,
     }
 }
-
 
 #[cfg(test)]
 mod tests {

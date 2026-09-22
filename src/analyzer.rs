@@ -81,21 +81,21 @@ impl AnalyzerManager {
                 continue;
             }
 
-            eprintln!("jz: trying analyzer: {}", analyzer.name());
+            debug!("jz: trying analyzer: {}", analyzer.name());
 
             match analyzer.analyze(path, source) {
                 Ok(AnalyzerResult::Success(model)) => {
-                    eprintln!("jz: analyzer succeeded: {}", analyzer.name());
+                    debug!("jz: analyzer succeeded: {}", analyzer.name());
 
                     return Ok(Some(model));
                 }
 
                 Ok(AnalyzerResult::Unsupported) => {
-                    eprintln!("jz: analyzer unsupported: {}", analyzer.name());
+                    debug!("jz: analyzer unsupported: {}", analyzer.name());
                 }
 
                 Err(error) => {
-                    eprintln!("jz: analyzer failed: {}: {error}", analyzer.name());
+                    debug!("jz: analyzer failed: {}: {error}", analyzer.name());
 
                     last_error = Some(error);
                 }
