@@ -2,6 +2,12 @@
 name = "jz"
 version = "0.1.0"
 edition = "2024"
+description = "cat with semantic syntax highlighting, via LSP or tree-sitter"
+license = "MIT"
+repository = "https://github.com/TravBuildsSick/jz"
+readme = "README.md"
+keywords = ["cat", "syntax-highlighting", "tree-sitter", "lsp", "cli"]
+categories = ["command-line-utilities"]
 
 [dependencies]
 dirs = "7.0.0"
