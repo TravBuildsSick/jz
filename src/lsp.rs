@@ -5,7 +5,14 @@ use crate::language;
 use serde_json::{Value, json};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::path::Path;
-use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
+use std::process::{ChildStdin, ChildStdout, Command, Stdio};
+use std::sync::mpsc;
+use std::thread;
+use std::time::Duration;
+
+// How long a language server gets to answer before jz falls back to
+// tree-sitter. Printing the file always wins over waiting on a server.
+const TIMEOUT: Duration = Duration::from_secs(2);
 
 #[derive(Debug, Clone)]
 pub struct SemanticToken {
@@ -23,36 +30,12 @@ pub struct SemanticInfo {
 }
 
 struct Lsp {
-    child: Child,
     stdin: ChildStdin,
     stdout: BufReader<ChildStdout>,
     next_id: u64,
 }
 
 impl Lsp {
-    fn start(server: &ServerConfig) -> std::io::Result<Self> {
-        let mut child = Command::new(&server.command)
-            .args(&server.args)
-            .stdin(Stdio::piped())
-            .stdout(Stdio::piped())
-            .stderr(if crate::debug_enabled() {
-                Stdio::inherit()
-            } else {
-                Stdio::null()
-            })
-            .spawn()?;
-
-        let stdin = child.stdin.take().unwrap();
-        let stdout = child.stdout.take().unwrap();
-
-        Ok(Self {
-            child,
-            stdin,
-            stdout: BufReader::new(stdout),
-            next_id: 1,
-        })
-    }
-
     fn request(
         &mut self,
         method: &str,
@@ -75,7 +58,10 @@ impl Lsp {
 
             loop {
                 let mut line = String::new();
-                self.stdout.read_line(&mut line)?;
+
+                if self.stdout.read_line(&mut line)? == 0 {
+                    return Err("server closed its output".into());
+                }
 
                 if line == "\r\n" {
                     break;
@@ -131,12 +117,66 @@ pub fn semantic_tokens(
     path: &Path,
     source: &str,
 ) -> Result<SemanticInfo, Box<dyn std::error::Error>> {
-    let mut lsp = Lsp::start(server)?;
-
     let canonical = path.canonicalize()?;
 
     let uri = format!("file://{}", canonical.display());
 
+    let mut child = Command::new(&server.command)
+        .args(&server.args)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(if crate::debug_enabled() {
+            Stdio::inherit()
+        } else {
+            Stdio::null()
+        })
+        .spawn()?;
+
+    let mut lsp = Lsp {
+        stdin: child.stdin.take().unwrap(),
+        stdout: BufReader::new(child.stdout.take().unwrap()),
+        next_id: 1,
+    };
+
+    // The conversation runs on its own thread so a server that hangs, or
+    // never reads its input, can't stall printing. Killing the server closes
+    // its pipes, which ends the thread.
+    let (sender, receiver) = mpsc::channel();
+    let command = server.command.clone();
+    let language_id = language_id.to_owned();
+    let source = source.to_owned();
+
+    thread::spawn(move || {
+        let result = exchange(&mut lsp, &command, &language_id, &uri, &source)
+            .map_err(|error| error.to_string());
+
+        let _ = sender.send(result);
+    });
+
+    let result = receiver.recv_timeout(TIMEOUT);
+
+    let _ = child.kill();
+    let _ = child.wait();
+
+    match result {
+        Ok(Ok(info)) => Ok(info),
+        Ok(Err(error)) => Err(error.into()),
+        Err(_) => Err(format!(
+            "{} did not answer within {}s",
+            server.command,
+            TIMEOUT.as_secs()
+        )
+        .into()),
+    }
+}
+
+fn exchange(
+    lsp: &mut Lsp,
+    command: &str,
+    language_id: &str,
+    uri: &str,
+    source: &str,
+) -> Result<SemanticInfo, Box<dyn std::error::Error>> {
     let initialize = json!({
         "processId": std::process::id(),
 
@@ -224,7 +264,7 @@ pub fn semantic_tokens(
         .map(str::to_owned)
         .collect();
 
-    debug!("jz: connected to {}", server.command);
+    debug!("jz: connected to {command}");
 
     debug!("jz: server provides {} semantic token types", legend.len());
 
@@ -296,10 +336,6 @@ pub fn semantic_tokens(
             modifiers,
         });
     }
-
-    let _ = lsp.request("shutdown", Value::Null);
-
-    let _ = lsp.child.kill();
 
     Ok(SemanticInfo { tokens, legend })
 }

@@ -30,7 +30,7 @@ fn default_semantic_tokens() -> bool {
 pub fn server_for(language: &str) -> Option<ServerConfig> {
     match language {
         "rust" => Some(ServerConfig {
-            command: "/usr/bin/rust-analyzer".into(),
+            command: "rust-analyzer".into(),
             args: vec![],
         }),
 
