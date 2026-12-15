@@ -1,6 +1,5 @@
 # jz
 
-[![CI](https://github.com/TravBuildsSick/jz/actions/workflows/ci.yml/badge.svg)](https://github.com/TravBuildsSick/jz/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Rust 2024](https://img.shields.io/badge/rust-2024_edition-orange.svg)
 
