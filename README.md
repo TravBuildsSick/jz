@@ -43,11 +43,20 @@ guessed.
 
 ## Install
 
-Build from source with a stable Rust toolchain (1.85+ for edition 2024):
+You need a stable Rust toolchain (1.85+ for edition 2024). The guided installer asks a few questions, shows its plan, and changes nothing until you say go:
 
 ```sh
 git clone https://github.com/TravBuildsSick/jz
 cd jz
+./installer.sh --dry-run   # see every step first
+./installer.sh             # install (defaults to ~/.local/bin, no sudo)
+```
+
+It detects Linux, WSL and macOS, never overwrites a file that isn't jz, asks before using sudo, and can add an optional `cat` alias. `./installer.sh --uninstall` undoes all of it, and `--yes` takes the defaults without asking.
+
+Or skip the installer:
+
+```sh
 cargo install --path .
 ```
 
