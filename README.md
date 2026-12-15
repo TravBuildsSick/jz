@@ -70,7 +70,7 @@ For these languages `jz` tries a language server first when reading from a file:
 
 | Language | Server                                |
 | -------- | ------------------------------------- |
-| Rust     | `rust-analyzer` (at `/usr/bin/rust-analyzer`) |
+| Rust     | `rust-analyzer`                       |
 | Python   | `pylsp`                               |
 | Shell    | `bash-language-server`                |
 
