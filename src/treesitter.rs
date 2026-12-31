@@ -1,3 +1,6 @@
+//! The tree-sitter analyzer: grammars, highlight queries and the layering that
+//! turns parse trees into colored spans.
+
 use crate::analyzer::{Analyzer, AnalyzerResult, SemanticKind, SemanticModel, SemanticSpan};
 
 use std::collections::{HashMap, HashSet};

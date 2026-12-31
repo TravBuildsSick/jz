@@ -1,3 +1,6 @@
+//! Which language server each language uses, and the on-disk cache of what a
+//! server reported it can do.
+
 use serde::{Deserialize, Serialize};
 use std::env;
 use std::fs;

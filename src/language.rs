@@ -1,3 +1,5 @@
+//! The table of supported languages and how a file or stream is matched to one.
+
 use std::path::Path;
 
 // The one place a language's identity lives: how files are recognized, what

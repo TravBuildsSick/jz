@@ -1,3 +1,5 @@
+//! Writes source to the terminal, wrapping each span in its ANSI color.
+
 use crate::analyzer::{SemanticKind, SemanticModel};
 
 use std::io::{self, Write};

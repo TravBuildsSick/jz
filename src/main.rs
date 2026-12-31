@@ -1,3 +1,6 @@
+//! Command line entry point: parses arguments, reads each input and prints it,
+//! colored when the language is known.
+
 macro_rules! debug {
     ($($arg:tt)*) => {
         if $crate::debug_enabled() {

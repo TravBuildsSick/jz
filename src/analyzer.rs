@@ -1,3 +1,6 @@
+//! The shared color model (kinds and spans), the `Analyzer` trait, and the
+//! manager that tries each analyzer in turn.
+
 use std::path::Path;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -1,6 +1,5 @@
-// Renders each fixture in tests/fixtures through the tree-sitter analyzer as
-// «Kind:text» markup and compares it with tests/snapshots, so any change in
-// coloring shows up as a diff. Run with JZ_UPDATE_SNAPSHOTS=1 to accept changes.
+//! Snapshot tests: tests/fixtures rendered as «Kind:text» markup must match
+//! tests/snapshots. Run with JZ_UPDATE_SNAPSHOTS=1 to accept changes.
 
 use crate::analyzer::{Analyzer, AnalyzerResult, SemanticModel};
 use crate::language;

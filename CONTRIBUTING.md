@@ -21,6 +21,16 @@ cargo test
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org)
 (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`).
 
+## How it fits together
+
+1. `src/main.rs` reads each file, or standard input.
+2. `language::detect` picks the language from the extension, file name or
+   shebang. Anything it can't place is printed unchanged.
+3. `AnalyzerManager` tries the language server (`src/lsp.rs`) first, then
+   tree-sitter (`src/treesitter.rs`). Standard input has no path, so it goes
+   straight to tree-sitter.
+4. `render::render` prints the source with colors.
+
 ## Changing colors or queries
 
 Coloring is covered by snapshot tests. After a change, run `cargo test`. If a

@@ -1,3 +1,6 @@
+//! A minimal LSP client that asks a language server for semantic tokens, giving
+//! up after a short timeout.
+
 use crate::analyzer::{Analyzer, AnalyzerResult, SemanticKind, SemanticModel, SemanticSpan};
 use crate::config::{self, ServerConfig};
 use crate::language;
@@ -20,7 +23,6 @@ pub struct SemanticToken {
     pub start: usize,
     pub length: usize,
     pub token_type: usize,
-    pub modifiers: u32,
 }
 
 #[derive(Debug, Clone)]
@@ -318,8 +320,6 @@ fn exchange(
 
         let token_type = chunk[3].as_u64().unwrap_or(0) as usize;
 
-        let modifiers = chunk[4].as_u64().unwrap_or(0) as u32;
-
         line += delta_line;
 
         if delta_line == 0 {
@@ -333,7 +333,6 @@ fn exchange(
             start: character,
             length,
             token_type,
-            modifiers,
         });
     }
 

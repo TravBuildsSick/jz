@@ -24,7 +24,7 @@ DRY_RUN=0
 UNINSTALL=0
 PREFIX=""
 
-# ── output ────────────────────────────────────────────────────────────────
+# Output
 
 if [ -t 1 ] && [ -z "${NO_COLOR:-}" ]; then
     BOLD=$'\033[1m' DIM=$'\033[2m' ACCENT=$'\033[36m' WARN=$'\033[33m'
@@ -54,7 +54,7 @@ usage: installer.sh [options]
 EOF
 }
 
-# ── arguments ─────────────────────────────────────────────────────────────
+# Arguments
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -79,7 +79,7 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-# ── prompts ───────────────────────────────────────────────────────────────
+# Prompts
 
 # Questions are read from the terminal, so `curl ... | bash` still works.
 if [ "$ASSUME_YES" = 0 ]; then
@@ -123,7 +123,7 @@ ask_text() {
     printf '%s' "${answer:-$default}"
 }
 
-# ── actions (all changes go through here, so --dry-run covers them) ──────
+# Actions (all changes go through here, so --dry-run covers them)
 
 SUDO=""
 BUILD_DIR=""
@@ -143,7 +143,7 @@ run_priv() {
     if [ -n "$SUDO" ]; then run sudo "$@"; else run "$@"; fi
 }
 
-# ── OS detection ──────────────────────────────────────────────────────────
+# OS detection
 
 OS="" FAMILY="" WSL=0
 
@@ -239,7 +239,7 @@ hint_for() {
     esac
 }
 
-# ── helpers ───────────────────────────────────────────────────────────────
+# Helpers
 
 expand_path() {
     case "$1" in
@@ -305,7 +305,7 @@ strip_block() {
     note "backup saved as $file.jz-bak"
 }
 
-# ── uninstall ─────────────────────────────────────────────────────────────
+# Uninstall
 
 do_uninstall() {
     local candidates found=0 bin dir rc cache
@@ -353,7 +353,7 @@ do_uninstall() {
     return 0
 }
 
-# ── install ───────────────────────────────────────────────────────────────
+# Install
 
 do_install() {
     local script_dir src_dir="" dest version minor rest add_alias=0
@@ -524,7 +524,7 @@ do_install() {
     fi
 }
 
-# ── main ──────────────────────────────────────────────────────────────────
+# Main
 
 detect_os
 
