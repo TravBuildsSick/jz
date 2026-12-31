@@ -25,7 +25,7 @@ use std::process::ExitCode;
 use std::sync::OnceLock;
 
 const USAGE: &str = "usage: jz [--color=auto|always|never] [FILE]...
-With no FILE, or when FILE is -, read standard input.
+With no FILE, or when FILE is -, read standard input (no FILE at a terminal shows this help).
 Set JZ_DEBUG=1 to see which analyzer handled each file.";
 
 enum ColorChoice {
@@ -70,6 +70,13 @@ fn main() -> ExitCode {
     }
 
     if inputs.is_empty() {
+        // Bare `jz` at a prompt would sit waiting on the keyboard; show help
+        // instead. Piped input (`cmd | jz`) still reads standard input.
+        if io::stdin().is_terminal() {
+            eprintln!("{USAGE}");
+            return ExitCode::from(2);
+        }
+
         inputs.push("-".into());
     }
 
